@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$L\\in\\mathbb{N}$ with $L\\ge5$, and $E\\in\\mathbb{Z}$. The sites are labelled and the boundary is periodic.",
+      "id": "ring-domain",
+      "lean_fragment": "∀ L : ℕ, 5 ≤ L → ∀ E : ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call it admissible if for every ordered pair of distinct sites $a,b\\in B$ the clockwise distance from $a$ to $b$ is at least five. Equivalently, this distance is $b-a$ if $a<b$ and $L+b-a$ if $a>b$.",
+      "id": "directed-separation",
+      "lean_fragment": "∀ a ∈ B, ∀ b ∈ B, a ≠ b →\n    5 ≤ if a.val < b.val then b.val - a.val else L + b.val - a.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $x\\subseteq B$ specifies the $X$ centres, with all remaining centres labelled $Y$. The energy of $(B,x)$ is $2|x|-|B|$. Let $D_B(L,E)$ count all such pairs of energy $E\\in\\mathbb{Z}$ with admissible $B$. Translations count separately, and the empty placement counts once at energy zero.",
+      "id": "labelled-count",
+      "lean_fragment": "exact ∑ B ∈ (Finset.univ : Finset (Finset (Fin L))).filter (BubbleEigenstateConfigurationCount.Admissible L),\n    (B.powerset.filter (fun x => 2 * (x.card : ℤ) - B.card = E)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathbf{1}_{\\{E=0\\}}$ equals one when $E=0$ and zero otherwise.",
+      "id": "zero-energy-vacuum",
+      "lean_fragment": "(if E = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_B(L,E)=\\mathbf{1}_{\\{E=0\\}}+\\sum_{n=1}^{\\lfloor L/5\\rfloor}\n\\left(\\left\\lfloor\\frac{L\\binom{L-4n-1}{n-1}}{n}\\right\\rfloor\\right)A(n,E),",
+      "id": "sum-and-placement-coefficient",
+      "lean_fragment": "∑ n ∈ Finset.Icc 1 (L / 5),\n        ((L * (L - 4 * n - 1).choose (n - 1) / n : ℕ) : ℤ) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(n,E)=\\begin{cases}\n\\displaystyle\\binom{n}{(n+E)/2}, & n+E\\equiv 0\\pmod 2\\ \\text{and}\\ |E|\\le n,\\\\\n0,&\\text{otherwise}.\n\\end{cases}",
+      "id": "energy-label-factor",
+      "lean_fragment": "if ((n : ℤ) + E) % 2 = 0 ∧ |E| ≤ (n : ℤ) then\n            (n.choose (((n : ℤ) + E) / 2).toNat : ℤ) else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-95597a686e8cb92577e154b81378959d3716570a",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives an energy-resolved closed formula for labelled placements on a periodic ring. It combines an empty placement, a coefficient for fitting the separated centres, and a coefficient for assigning the two energy labels.",
+      "credit": "Mukherjee, Banerjee, Sengupta and Sen supply the bubble construction and pose the closed-form question in arXiv:2106.14897v3, §III, pp. 6–7. TrureTuring supplies the cited Lean theorem for the labelled count and its extension to odd lengths.",
+      "motivation": "An exact count at each integer energy quantifies the explicitly constructed bubble sector. Table I provides finite-size comparisons, and Eq. (3.7) gives a large-size lower bound from fully packed configurations.",
+      "statement": "Consider a cycle of $L$ labelled sites $0,1,\\ldots,L-1$, where $L\\in\\mathbb{N}$ and $L\\ge 5$. In the bubble construction of Mukherjee, Banerjee, Sengupta and Sen, each three-site unit is of type $X$ (energy $+1$) or $Y$ (energy $-1$), and successive units must be separated by at least two down spins.\n\nModel a placement by a set $B$ of centre sites. Call it admissible if for every ordered pair of distinct sites $a,b\\in B$ the clockwise distance from $a$ to $b$ is at least five. Equivalently, this distance is $b-a$ if $a<b$ and $L+b-a$ if $a>b$. A subset $x\\subseteq B$ specifies the $X$ centres, with all remaining centres labelled $Y$. The energy of $(B,x)$ is $2|x|-|B|$. Let $D_B(L,E)$ count all such pairs of energy $E\\in\\mathbb{Z}$ with admissible $B$. Translations count separately, and the empty placement counts once at energy zero.\n\nProve that for every $L\\ge 5$ and every integer $E$,\n$$\nD_B(L,E)=\\mathbf{1}_{\\{E=0\\}}+\\sum_{n=1}^{\\lfloor L/5\\rfloor}\n\\left(\\left\\lfloor\\frac{L\\binom{L-4n-1}{n-1}}{n}\\right\\rfloor\\right)A(n,E),\n$$\nwhere\n$$\nA(n,E)=\\begin{cases}\n\\displaystyle\\binom{n}{(n+E)/2}, & n+E\\equiv 0\\pmod 2\\ \\text{and}\\ |E|\\le n,\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n$$\nHere $\\mathbf{1}_{\\{E=0\\}}$ equals one when $E=0$ and zero otherwise. The placement coefficient uses natural-number division, and the guarded binomial index is a nonnegative integer.",
+      "title": "Closed formula for labelled bubble-eigenstate configurations on a ring (Mukherjee–Banerjee–Sengupta–Sen)"
+    },
+    "zh": {
+      "contribution": "冻结命题给出周期环上按能量分层的带编号配置闭式公式。各项计入空配置、满足间距的中心集合，以及符合指定能量的两类标签分配。",
+      "credit": "Mukherjee、Banerjee、Sengupta 和 Sen 在 arXiv:2106.14897v3 第 III 节第 6–7 页给出气泡构造并留下闭式计数问题。所引 TrureTuring 定理证明带编号配置的计数，并覆盖奇数链长。",
+      "motivation": "精确计数可确定各整数能量下显式气泡构造的配置数。原文表 I 提供有限链的数值，式 (3.7) 给出完全填满的配置所产生的渐近下界。",
+      "statement": "设 $L\\in\\mathbb{N}$ 且 $L\\ge 5$，考虑由带编号格点 $0,1,\\ldots,L-1$ 组成的环。在 Mukherjee、Banerjee、Sengupta 和 Sen 的气泡构造中，每个三格点单元为 $X$ 型（能量 $+1$）或 $Y$ 型（能量 $-1$），相邻单元之间至少有两个向下的自旋。\n\n用中心格点集合 $B$ 表示一个放置方式。若对任意有序的一对不同格点 $a,b\\in B$，从 $a$ 到 $b$ 的顺时针距离至少为五，则称 $B$ 为容许集合。该距离在 $a<b$ 时为 $b-a$，在 $a>b$ 时为 $L+b-a$。子集 $x\\subseteq B$ 确定标为 $X$ 的中心，其余中心标为 $Y$。配置 $(B,x)$ 的能量为 $2|x|-|B|$。记 $D_B(L,E)$ 为所有中心集合 $B$ 容许且能量为 $E\\in\\mathbb{Z}$ 的配置 $(B,x)$ 的个数。平移后的不同配置分别计数，空配置在零能量处贡献一次。\n\n证明对每个 $L\\ge 5$ 及每个整数 $E$，\n$$\nD_B(L,E)=\\mathbf{1}_{\\{E=0\\}}+\\sum_{n=1}^{\\lfloor L/5\\rfloor}\n\\left(\\left\\lfloor\\frac{L\\binom{L-4n-1}{n-1}}{n}\\right\\rfloor\\right)A(n,E),\n$$\n其中\n$$\nA(n,E)=\\begin{cases}\n\\displaystyle\\binom{n}{(n+E)/2}, & n+E\\equiv 0\\pmod 2\\ \\text{且}\\ |E|\\le n,\\\\\n0,&\\text{其他情形}.\n\\end{cases}\n$$\n这里 $\\mathbf{1}_{\\{E=0\\}}$ 在 $E=0$ 时等于一，其余情形等于零。放置系数使用自然数整除，满足分支条件时二项式系数的下标为非负整数。",
+      "title": "环上带标签气泡本征态配置数的闭式公式（Mukherjee–Banerjee–Sengupta–Sen）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-193947-76DD-BubbleEigenstateConfigurationCount",
+  "review_scope": {
+    "boundary_cases": "The empty placement gives the indicator at zero. A singleton is admissible. In the finite sum n starts at one, 5n is at most L, and incompatible energies contribute zero.",
+    "correspondence": {
+      "conclusion": "The target asserts one integer equality between the cast configuration count and the empty contribution plus an inclusive finite sum of placement and energy-label factors.",
+      "correspondence": "The distances use the two differences in the README. The sum ranges over the displayed indices, the placement quotient uses natural division, and the label index uses the parity and absolute-energy guards.",
+      "definitions": "Fin L represents the labelled cyclic sites. Admissible checks both directed distances, and bubbleCount counts centre sets together with subsets labelled X, filtered by their signed energy.",
+      "hypotheses": "The length is a natural number at least five and the energy is an arbitrary integer. The labels are fixed site numbers on a periodic ring. The combinatorial scope includes odd lengths.",
+      "reviewer": "site-review-FAduZmSbsZHn7favFtApS2xBHa9DdQyx44r3qqk46dw",
+      "scope": "This is the combinatorial count underlying the even periodic chain in §II. The all-length formulation and its closed expression are credited to the TrureTuring result. The physical identification of the configurations comes from the source construction.",
+      "source_statement": "The frozen README states the formula for the labelled configuration count. Its literature source is the configuration prescription and explicit closed-form gap in §III p. 7 of arXiv:2106.14897v3."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sets, powersets, finite sums, integer arithmetic and binomial coefficients. The proof citation uses the separately pinned TrureTuring result.",
+    "domains": "Length and cardinalities are natural numbers, sites belong to Fin L, and the choice of positive labels is a subset of the centre set. The energy and the final equality are interpreted in the integers.",
+    "nonvacuity": "Lengths at least five include the explicitly illustrated finite chains and admit single-centre configurations at both signs of unit energy. Each allowed length also admits one empty placement.",
+    "preparer": "site-publication-95597a686e8cb92577e154b81378959d3716570a",
+    "reviewer": "site-review-FAduZmSbsZHn7favFtApS2xBHa9DdQyx44r3qqk46dw",
+    "source_sha256": "a72a1bd2ba8cae8b18ff5b0e6b535deb553d466413959b39f0303d146dfc69e0",
+    "target_digest": "b5f2014084ed6773910c587fb733587deb24dd839a8ff7120277ad74c24b0b89"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bhaskar Mukherjee",
+      "Debasish Banerjee",
+      "K. Sengupta",
+      "Arnab Sen"
+    ],
+    "locator": "Section III, p. 7, the paragraph beginning “While we have not been able to find a closed form expression for the degeneracy of the different bubble eigenstates for an arbitrary L” and the configuration-count prescription on the same page. Section III, p. 6, Eqs. (3.1)–(3.5) give the units, exclusion rule and energies.",
+    "path": "README.md",
+    "prior_credit": "The original authors derive the bubble eigenstate construction and its energy rule on p. 6, give finite-size counts in Table I and a large-size lower bound in Eq. (3.7) on p. 7. TrureTuring proves the exact energy-resolved configuration count at the cited fixed revision. The registered mathematical target concerns the labelled placements in that construction.",
+    "revision": "95597a686e8cb92577e154b81378959d3716570a",
+    "sha256": "a72a1bd2ba8cae8b18ff5b0e6b535deb553d466413959b39f0303d146dfc69e0"
+  },
+  "source_digest": "a72a1bd2ba8cae8b18ff5b0e6b535deb553d466413959b39f0303d146dfc69e0",
+  "sources": {
+    "README.md": {
+      "sha256": "a72a1bd2ba8cae8b18ff5b0e6b535deb553d466413959b39f0303d146dfc69e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Clockwise distances between distinct centres are at least five sites.\nThe quantification over ordered pairs imposes the condition in both directions. -/\ndef BubbleEigenstateConfigurationCount.Admissible (L : ℕ) (B : Finset (Fin L)) : Prop :=\n  ∀ a ∈ B, ∀ b ∈ B, a ≠ b →\n    5 ≤ if a.val < b.val then b.val - a.val else L + b.val - a.val\n\n/-- Count centre sets and their subsets of centres labelled X; all other centres are Y. -/\nnoncomputable def BubbleEigenstateConfigurationCount.bubbleCount (L : ℕ) (E : ℤ) : ℕ := by\n  classical\n  exact ∑ B ∈ (Finset.univ : Finset (Finset (Fin L))).filter (BubbleEigenstateConfigurationCount.Admissible L),\n    (B.powerset.filter (fun x => 2 * (x.card : ℤ) - B.card = E)).card\n\n/-- The closed form counts placements without identifying translations. -/\ndef wishpool_target_prop : Prop :=\n  ∀ L : ℕ, 5 ≤ L → ∀ E : ℤ,\n    (BubbleEigenstateConfigurationCount.bubbleCount L E : ℤ) = (if E = 0 then 1 else 0) +\n      ∑ n ∈ Finset.Icc 1 (L / 5),\n        ((L * (L - 4 * n - 1).choose (n - 1) / n : ℕ) : ℤ) *\n          (if ((n : ℤ) + E) % 2 = 0 ∧ |E| ≤ (n : ℤ) then\n            (n.choose (((n : ℤ) + E) / 2).toNat : ℤ) else 0)\n",
+    "state": "preparing",
+    "target_digest": "b5f2014084ed6773910c587fb733587deb24dd839a8ff7120277ad74c24b0b89"
+  },
+  "target_id": "proposition"
+}
