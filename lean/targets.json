@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-193947-76DD-BubbleEigenstateConfigurationCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a cycle of $L$ labelled sites $0,1,\\ldots,L-1$, where $L\\in\\mathbb{N}$ and $L\\ge 5$. In the bubble construction of Mukherjee, Banerjee, Sengupta and Sen, each three-site unit is of type $X$ (energy $+1$) or $Y$ (energy $-1$), and successive units must be separated by at least two down spins.\n\nModel a placement by a set $B$ of centre sites. Call it admissible if for every ordered pair of distinct sites $a,b\\in B$ the clockwise distance from $a$ to $b$ is at least five. Equivalently, this distance is $b-a$ if $a<b$ and $L+b-a$ if $a>b$. A subset $x\\subseteq B$ specifies the $X$ centres, with all remaining centres labelled $Y$. The energy of $(B,x)$ is $2|x|-|B|$. Let $D_B(L,E)$ count all such pairs of energy $E\\in\\mathbb{Z}$ with admissible $B$. Translations count separately, and the empty placement counts once at energy zero.\n\nProve that for every $L\\ge 5$ and every integer $E$,\n$$\nD_B(L,E)=\\mathbf{1}_{\\{E=0\\}}+\\sum_{n=1}^{\\lfloor L/5\\rfloor}\n\\left(\\left\\lfloor\\frac{L\\binom{L-4n-1}{n-1}}{n}\\right\\rfloor\\right)A(n,E),\n$$\nwhere\n$$\nA(n,E)=\\begin{cases}\n\\displaystyle\\binom{n}{(n+E)/2}, & n+E\\equiv 0\\pmod 2\\ \\text{and}\\ |E|\\le n,\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n$$\nHere $\\mathbf{1}_{\\{E=0\\}}$ equals one when $E=0$ and zero otherwise. The placement coefficient uses natural-number division, and the guarded binomial index is a nonnegative integer.",
+          "title": "Closed formula for labelled bubble-eigenstate configurations on a ring (Mukherjee–Banerjee–Sengupta–Sen)",
+          "value": "The formula determines the number of configurations in the explicitly constructed bubble sector at each integer energy and finite ring size without enumerating centre sets or diagonalizing the Hamiltonian."
+        },
+        "zh": {
+          "statement": "设 $L\\in\\mathbb{N}$ 且 $L\\ge 5$，考虑由带编号格点 $0,1,\\ldots,L-1$ 组成的环。在 Mukherjee、Banerjee、Sengupta 和 Sen 的气泡构造中，每个三格点单元为 $X$ 型（能量 $+1$）或 $Y$ 型（能量 $-1$），相邻单元之间至少有两个向下的自旋。\n\n用中心格点集合 $B$ 表示一个放置方式。若对任意有序的一对不同格点 $a,b\\in B$，从 $a$ 到 $b$ 的顺时针距离至少为五，则称 $B$ 为容许集合。该距离在 $a<b$ 时为 $b-a$，在 $a>b$ 时为 $L+b-a$。子集 $x\\subseteq B$ 确定标为 $X$ 的中心，其余中心标为 $Y$。配置 $(B,x)$ 的能量为 $2|x|-|B|$。记 $D_B(L,E)$ 为所有中心集合 $B$ 容许且能量为 $E\\in\\mathbb{Z}$ 的配置 $(B,x)$ 的个数。平移后的不同配置分别计数，空配置在零能量处贡献一次。\n\n证明对每个 $L\\ge 5$ 及每个整数 $E$，\n$$\nD_B(L,E)=\\mathbf{1}_{\\{E=0\\}}+\\sum_{n=1}^{\\lfloor L/5\\rfloor}\n\\left(\\left\\lfloor\\frac{L\\binom{L-4n-1}{n-1}}{n}\\right\\rfloor\\right)A(n,E),\n$$\n其中\n$$\nA(n,E)=\\begin{cases}\n\\displaystyle\\binom{n}{(n+E)/2}, & n+E\\equiv 0\\pmod 2\\ \\text{且}\\ |E|\\le n,\\\\\n0,&\\text{其他情形}.\n\\end{cases}\n$$\n这里 $\\mathbf{1}_{\\{E=0\\}}$ 在 $E=0$ 时等于一，其余情形等于零。放置系数使用自然数整除，满足分支条件时二项式系数的下标为非负整数。",
+          "title": "环上带标签气泡本征态配置数的闭式公式（Mukherjee–Banerjee–Sengupta–Sen）",
+          "value": "该公式确定有限环上每个整数能量所对应的显式气泡构造的配置数，无需求遍历中心集合或对哈密顿量进行对角化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bhaskar Mukherjee",
+          "Debasish Banerjee",
+          "K. Sengupta",
+          "Arnab Sen"
+        ],
+        "locator": "Section III, p. 7, the paragraph beginning “While we have not been able to find a closed form expression for the degeneracy of the different bubble eigenstates for an arbitrary L” and the configuration-count prescription on the same page. Section III, p. 6, Eqs. (3.1)–(3.5) give the units, exclusion rule and energies.",
+        "path": "README.md",
+        "prior_credit": "The original authors derive the bubble eigenstate construction and its energy rule on p. 6, give finite-size counts in Table I and a large-size lower bound in Eq. (3.7) on p. 7. TrureTuring proves the exact energy-resolved configuration count at the cited fixed revision. The registered mathematical target concerns the labelled placements in that construction.",
+        "revision": "95597a686e8cb92577e154b81378959d3716570a",
+        "sha256": "a72a1bd2ba8cae8b18ff5b0e6b535deb553d466413959b39f0303d146dfc69e0"
+      },
+      "state": "preparing",
+      "target_digest": "b5f2014084ed6773910c587fb733587deb24dd839a8ff7120277ad74c24b0b89"
+    }
+  }
 }
