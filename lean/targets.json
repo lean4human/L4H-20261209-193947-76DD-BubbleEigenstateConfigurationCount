@@ -24,6 +24,30 @@
           "value": "该公式确定有限环上每个整数能量所对应的显式气泡构造的配置数，无需求遍历中心集合或对哈密顿量进行对角化。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty placement gives the indicator at zero. A singleton is admissible. In the finite sum n starts at one, 5n is at most L, and incompatible energies contribute zero.",
+        "correspondence": {
+          "conclusion": "The target asserts one integer equality between the cast configuration count and the empty contribution plus an inclusive finite sum of placement and energy-label factors.",
+          "correspondence": "The distances use the two differences in the README. The sum ranges over the displayed indices, the placement quotient uses natural division, and the label index uses the parity and absolute-energy guards.",
+          "definitions": "Fin L represents the labelled cyclic sites. Admissible checks both directed distances, and bubbleCount counts centre sets together with subsets labelled X, filtered by their signed energy.",
+          "hypotheses": "The length is a natural number at least five and the energy is an arbitrary integer. The labels are fixed site numbers on a periodic ring. The combinatorial scope includes odd lengths.",
+          "reviewer": "site-review-FAduZmSbsZHn7favFtApS2xBHa9DdQyx44r3qqk46dw",
+          "scope": "This is the combinatorial count underlying the even periodic chain in §II. The all-length formulation and its closed expression are credited to the TrureTuring result. The physical identification of the configurations comes from the source construction.",
+          "source_statement": "The frozen README states the formula for the labelled configuration count. Its literature source is the configuration prescription and explicit closed-form gap in §III p. 7 of arXiv:2106.14897v3."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sets, powersets, finite sums, integer arithmetic and binomial coefficients. The proof citation uses the separately pinned TrureTuring result.",
+        "domains": "Length and cardinalities are natural numbers, sites belong to Fin L, and the choice of positive labels is a subset of the centre set. The energy and the final equality are interpreted in the integers.",
+        "evidence": {
+          "audit_sha256": "a7688eb9be26975a2098376225da986c8bbbe176a30734db6143d47c0a12e304",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b432bdcd5a5c61af4320fb2bac1ad719dbe01c0490af20d3db612a2fc9a8864"
+        },
+        "nonvacuity": "Lengths at least five include the explicitly illustrated finite chains and admit single-centre configurations at both signs of unit energy. Each allowed length also admits one empty placement.",
+        "preparer": "site-publication-95597a686e8cb92577e154b81378959d3716570a",
+        "reviewer": "site-review-FAduZmSbsZHn7favFtApS2xBHa9DdQyx44r3qqk46dw",
+        "source_sha256": "a72a1bd2ba8cae8b18ff5b0e6b535deb553d466413959b39f0303d146dfc69e0",
+        "target_digest": "b5f2014084ed6773910c587fb733587deb24dd839a8ff7120277ad74c24b0b89"
+      },
       "source": {
         "authors": [
           "Bhaskar Mukherjee",
@@ -37,7 +61,7 @@
         "revision": "95597a686e8cb92577e154b81378959d3716570a",
         "sha256": "a72a1bd2ba8cae8b18ff5b0e6b535deb553d466413959b39f0303d146dfc69e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b5f2014084ed6773910c587fb733587deb24dd839a8ff7120277ad74c24b0b89"
     }
   }
