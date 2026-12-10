@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed length is five. The integer quantifier includes zero, negative energies and energies beyond the possible range.",
+      "clause": "ring-domain",
+      "conclusion": "For each allowed length and every integer energy, the target compares the count with the displayed closed expression.",
+      "definitions": "Fin L names the L different site labels, and cyclic wraparound is defined by the branch adding L.",
+      "dependencies": "The interpretation uses Mathlib natural and integer arithmetic and finite site labels.",
+      "hypotheses": "The premise 5 ≤ L is the lower length bound. The cyclic boundary is part of the site and distance definitions.",
+      "nonvacuity": "At L = 5 the cycle admits the empty placement and single occupied centres, so the domain has concrete instances.",
+      "quantifiers": "The proposition ranges over every natural length at least five and every integer energy.",
+      "scope_and_credit": "Section II p. 3 takes an even periodic physical chain. The archive and both publication languages explicitly extend the placement rule to odd lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is inclusive at five. The condition holds for empty and singleton placements because there are no distinct pairs.",
+      "clause": "directed-separation",
+      "conclusion": "The admissible centre sets have at least five sites of directed distance in each applicable test, corresponding to a three-site unit and two separating down spins.",
+      "definitions": "The clockwise step is b−a when a<b and L+b−a when a>b. Both differences are nonnegative on their respective branches.",
+      "dependencies": "The predicate uses the values of Fin L site labels, finite-set membership and natural-number arithmetic.",
+      "hypotheses": "Distinctness excludes the coinciding-label case. The Fin L bounds justify the branch that wraps through site zero.",
+      "nonvacuity": "At L = 10 the centres 0 and 5 satisfy both directed constraints exactly, so the predicate permits two occupied centres.",
+      "quantifiers": "Every ordered pair of members is tested, with distinctness as the antecedent of the distance requirement.",
+      "scope_and_credit": "Section III p. 6, Eqs. (3.1)–(3.3), gives the three-site blocks and the two-down-spin separation represented by this predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset labels every occupied centre Y. The full subset labels every occupied centre X. The empty centre set gives the vacuum.",
+      "clause": "labelled-count",
+      "conclusion": "The count is a cardinality of actual labelled configurations and distinguishes configurations with different centre or label sets.",
+      "definitions": "The chosen subset marks X. Its complement within the centre set marks Y. The integer filter subtracts the Y count from the X count.",
+      "dependencies": "Finset.univ, filter, powerset, cardinality and finite summation implement the configuration count with classical decidability.",
+      "hypotheses": "Each centre set satisfies Admissible and each chosen label subset belongs to its powerset. The filter selects energy E.",
+      "nonvacuity": "Placing a single centre and choosing its full or empty label subset realises energies +1 and −1 at every allowed length.",
+      "quantifiers": "The count sums over all admissible finite centre sets and counts every subset of each set at the requested energy.",
+      "scope_and_credit": "Section III pp. 6–7 gives E = n₁−n₂, the periodic counting prescription and five translated full placements when L = 10m. The finite-set count treats site numbers as fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum starts at size one, so the separately counted empty set contributes once even when labelled nonempty sets have energy zero.",
+      "clause": "zero-energy-vacuum",
+      "conclusion": "The conditional contributes the integer one at E = 0 and the integer zero at every other energy.",
+      "definitions": "The empty finite centre set has exactly one subset, and the corresponding signed energy is zero.",
+      "dependencies": "The term uses decidable equality in ℤ and the empty finite set in the definition of the counted configurations.",
+      "hypotheses": "The empty centre set satisfies admissibility because it contains no ordered pair of distinct centres.",
+      "nonvacuity": "Every allowed length admits the empty placement, giving a concrete configuration counted at zero energy.",
+      "quantifiers": "The energy test is carried out for every integer E covered by the proposition.",
+      "scope_and_credit": "The all-down inert state on §III p. 6 is annihilated by H₃. The archive encodes it by the empty placement in the combinatorial count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes n=1 and n=floor(L/5). For n=1 the placement coefficient equals L, accounting for every choice of a single site.",
+      "clause": "sum-and-placement-coefficient",
+      "conclusion": "The summation uses the stated numerator L times the binomial coefficient, the quotient by n, and the energy-label coefficient for every positive size.",
+      "definitions": "The product uses the number of placements of size n and the energy-label factor at that size. Lean computes the placement quotient in ℕ before casting it.",
+      "dependencies": "Finset.Icc implements the inclusive size range. Nat.choose, natural division and the integer coercion implement the coefficient.",
+      "hypotheses": "Membership in the inclusive interval gives n ≥ 1 and 5n ≤ L. Thus the divisor is positive and the binomial indices satisfy L−4n−1 ≥ n−1 ≥ 0.",
+      "nonvacuity": "At L=5 the range has a single positive size. Combined with the vacuum term it gives the concrete counts at E=0 and E=±1.",
+      "quantifiers": "For each admissible length and each integer energy the positive sizes n range from one through the natural quotient L divided by five.",
+      "scope_and_credit": "Section III p. 6 supplies the packing bound. Section III p. 7 supplies the finite counts, full-packing example and closed-form gap. The all-size placement formula comes from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At E=−n or E=n the binomial index is zero or n and gives one assignment. Odd n+E or |E|>n activates the zero branch.",
+      "clause": "energy-label-factor",
+      "conclusion": "The compatible case contributes the number of size-k subsets, namely n.choose k. Every incompatible case contributes zero.",
+      "definitions": "If k centres carry X, the energy equals 2k−n. Therefore the selected label subset must have cardinality k=(n+E)/2.",
+      "dependencies": "The Lean conditional uses integer remainder, absolute value, division by two, Int.toNat and the natural binomial coefficient.",
+      "hypotheses": "The parity guard gives integral k and the absolute-value guard bounds it between zero and n, validating the conversion to a natural index.",
+      "nonvacuity": "For each positive allowed n there are assignments at both endpoint energies, where the subset is empty or full.",
+      "quantifiers": "The conditional is evaluated at each positive size n in the sum and at the arbitrary integer energy E.",
+      "scope_and_credit": "The additive energy comes from §III p. 6, Eq. (3.5) and its following sentence. The fully packed example in §III p. 7 already uses the corresponding binomial label count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b432bdcd5a5c61af4320fb2bac1ad719dbe01c0490af20d3db612a2fc9a8864",
+  "repository": "lean4human/L4H-20261209-193947-76DD-BubbleEigenstateConfigurationCount",
+  "reviewer_operation": "site-review-FAduZmSbsZHn7favFtApS2xBHa9DdQyx44r3qqk46dw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire frozen statement is covered by the natural-length and integer-energy domain, the directed distance predicate on the labelled cycle, the set and subset definition of the count, the empty placement term, the inclusive placement sum, and the guarded label coefficient. Section II p. 3 records the even periodic physical chain. Section III pp. 6–7 derives the bubble construction and its energy rule, gives the counting prescription, and explicitly leaves a closed form for arbitrary lengths unresolved in that construction. The registered formula follows the all-length combinatorial formulation and proof in the fixed TrureTuring declaration.",
+  "source_digest": "a72a1bd2ba8cae8b18ff5b0e6b535deb553d466413959b39f0303d146dfc69e0",
+  "target_id": "proposition"
+}
